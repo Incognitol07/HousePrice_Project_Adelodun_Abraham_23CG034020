@@ -2,5 +2,5 @@ Name: Adelodun Abraham
 Matric Number: 23CG034020
 Machine Learning Algorithm Used: Random Forest Regressor
 Model persistence method used: Joblib
-Live URL of the hosted application: [INSERT_URL_HERE]
-GitHub repository link: [INSERT_REPO_LINK_HERE]
+Live URL of the hosted application: https://house-price-project-adelodun-abraham.vercel.app/
+GitHub repository link: https://github.com/Incognitol07/HousePrice_Project_Adelodun_Abraham_23CG034020
