@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Section -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>House Price Predictor</h1>
+                <p>AI Real Estate Valuation</p>
+            </div>
+            <div class="description">
+                <p>Estimate property value instantly using our advanced machine learning model trained on Ames Housing Data.</p>
+            </div>
+            <div class="sidebar-footer">
+                <p>Project by Adelodun_Abraham_23CG034020</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="main-content">
+            <div class="glass-card">
+                <div class="form-header">
+                    <h2>Property Details</h2>
+                </div>
+                
+                <form action="/" method="POST">
+                    <div class="grid-inputs">
+                        <div class="input-group">
+                            <label for="overall_qual">Overall Quality</label>
+                            <input type="number" name="overall_qual" id="overall_qual" min="1" max="10" placeholder="1-10" required>
+                            <div class="range-display">Rate 1 (Poor) to 10 (Very Excellent)</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="gr_liv_area">Living Area (sq ft)</label>
+                            <input type="number" name="gr_liv_area" id="gr_liv_area" placeholder="e.g. 1500" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="total_bsmt_sf">Basement Area (sq ft)</label>
+                            <input type="number" name="total_bsmt_sf" id="total_bsmt_sf" placeholder="e.g. 800" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="garage_cars">Garage Capacity (Cars)</label>
+                            <input type="number" name="garage_cars" id="garage_cars" placeholder="e.g. 2" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="full_bath">Full Bathrooms</label>
+                            <input type="number" name="full_bath" id="full_bath" placeholder="e.g. 2" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="year_built">Year Built</label>
+                            <input type="number" name="year_built" id="year_built" placeholder="e.g. 1995" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <span>Estimate Value</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </button>
+                    
+                    {% if prediction %}
+                    <div class="result-section fade-in">
+                        <h3>Estimated Property Value</h3>
+                        <div class="price-tag">{{ prediction }}</div>
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
